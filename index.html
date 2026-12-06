@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College Queue Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+<!-- PREMIUM LANDING PAGE -->
+
+<div id="landingPage">
+
+    <nav class="navbar">
+        <h2 class="logo">🎓 Smart<span>Queue</span></h2>
+
+        <div class="nav-links">
+            <a href="#landingPage">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </div>
+
+        <button class="nav-btn" onclick="startSystem()">
+            Get Started
+        </button>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">🚀 SMART CAMPUS SOLUTION</span>
+
+            <h1>
+                Smart College
+                <span>Queue Management</span>
+                System
+            </h1>
+
+            <h2>Skip The Queue, Save Your Time!</h2>
+
+            <p>
+                No more long waiting lines at college offices.
+                Generate digital tokens, track live queues
+                and manage college services easily.
+            </p>
+
+            <button class="main-btn" onclick="startSystem()">
+                Get Started <span>→</span>
+            </button>
+
+            <div class="hero-info">
+                <div>
+                    <h3>24/7</h3>
+                    <p>Easy Access</p>
+                </div>
+
+                <div>
+                    <h3>QR</h3>
+                    <p>Smart Token</p>
+                </div>
+
+                <div>
+                    <h3>Live</h3>
+                    <p>Queue Tracking</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="dashboard-preview">
+
+                <div class="preview-header">
+                    <span>● ● ●</span>
+                    <h3>SmartQueue Dashboard</h3>
+                </div>
+
+                <div class="welcome-box">
+                    <p>Welcome to SmartQueue 👋</p>
+                    <h2>Your Time Matters!</h2>
+                    <span>Manage your college visit smartly.</span>
+                </div>
+
+                <div class="preview-stats">
+
+                    <div class="stat-box">
+                        <span>🎫</span>
+                        <h3>Token</h3>
+                        <p>Digital Entry</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <span>⏳</span>
+                        <h3>Live Queue</h3>
+                        <p>Real Time Status</p>
+                    </div>
+
+                </div>
+
+                <div class="preview-bottom">
+                    <span>🟢 System Ready</span>
+                    <span>Smart Campus</span>
+                </div>
+
+            </div>
+
+            <div class="floating-card">
+                ⚡ Fast & Easy
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+            <span>OUR FEATURES</span>
+            <h2>Everything You Need</h2>
+            <p>Smart solutions for a better college experience.</p>
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-icon">🎫</div>
+                <h3>Digital Token</h3>
+                <p>Generate your token online without standing in a queue.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h3>QR Code</h3>
+                <p>Get a unique QR code with your digital token.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">⏳</div>
+                <h3>Live Queue</h3>
+                <p>Check the current queue status anytime.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🔔</div>
+                <h3>Notifications</h3>
+                <p>Stay updated about your token and queue status.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about-section" id="about">
+        <h2>Making College Services Smarter</h2>
+        <p>
+            Smart College Queue Management System is designed
+            to reduce waiting time and make college services
+            simple, fast and convenient.
+        </p>
+
+        <button class="main-btn" onclick="startSystem()">
+            Explore System →
+        </button>
+    </section>
+
+    <footer>
+        © 2026 SmartQueue | Smart College Queue Management System
+    </footer>
+
+</div>
+
+
+
+<!-- MAIN TOKEN SYSTEM -->
+
+<main style="display:none;">
+
+    <h1>Smart College Queue System</h1>
+
+    <!-- STUDENT TOKEN -->
+
+    <section class="card">
+        <h2>Digital Token</h2>
+
+        <label>Select Department:</label>
+
+        <select id="department">
+            <option value="A">College Office</option>
+            <option value="B">Accounts Department</option>
+            <option value="C">Admission Department</option>
+            <option value="D">Examination Department</option>
+        </select>
+
+        <button onclick="getToken()">Generate Token</button>
+
+        <h3 id="token">---</h3>
+
+        <p id="people">People Ahead: --</p>
+        <p id="wait">Estimated Wait: --</p>
+        <p id="status">Queue Status: No Token</p>
+
+        <div id="qrcode"></div>
+
+        <button onclick="cancelToken()">Cancel Token</button>
+    </section>
+
+
+    <!-- LIVE QUEUE -->
+
+    <section class="card">
+        <h2>Live Queue Status</h2>
+
+        <label>Select Department:</label>
+
+        <select id="liveDepartment">
+            <option value="A">College Office</option>
+            <option value="B">Accounts Department</option>
+            <option value="C">Admission Department</option>
+            <option value="D">Examination Department</option>
+        </select>
+
+        <h3 id="serving">Now Serving: --</h3>
+
+        <p id="waiting">Waiting Students: 0</p>
+
+        <p id="liveMessage">No students waiting.</p>
+    </section>
+
+
+    <!-- ADMIN LOGIN -->
+
+    <section class="card">
+        <h2>Admin Login</h2>
+
+        <input
+            type="password"
+            id="adminPin"
+            placeholder="Enter Admin PIN">
+
+        <button onclick="adminLogin()">Admin Login</button>
+    </section>
+
+
+    <!-- ADMIN PANEL -->
+
+    <section class="card" id="adminPanel" hidden>
+
+        <h2>Admin Dashboard</h2>
+
+        <label>Select Department:</label>
+
+        <select id="adminDepartment">
+            <option value="A">College Office</option>
+            <option value="B">Accounts Department</option>
+            <option value="C">Admission Department</option>
+            <option value="D">Examination Department</option>
+        </select>
+
+        <h3 id="adminServing">Now Serving: --</h3>
+
+        <p id="adminWaiting">Waiting: 0</p>
+
+        <h3>Waiting Token List</h3>
+
+        <ul id="queueList"></ul>
+
+        <button onclick="callNext()">Call Next Token</button>
+
+        <button onclick="adminLogout()">Admin Logout</button>
+
+    </section>
+
+</main>
+
+
+<!-- QR CODE LIBRARY -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
