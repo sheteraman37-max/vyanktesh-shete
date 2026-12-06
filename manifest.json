@@ -1,0 +1,16 @@
+{
+  "name": "Q Nova",
+  "short_name": "Q Nova",
+  "description": "Smart College Queue Management System with multi-language support",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

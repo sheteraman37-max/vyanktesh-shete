@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="55%" stop-color="#110e07"/>
+      <stop offset="100%" stop-color="#1e1708"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="45%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#9c7216"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f6e27a" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian Rounded Badge -->
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="6"/>
+  <rect x="20" y="20" width="216" height="216" rx="44" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- Digital HUD Grid & Corner Brackets -->
+  <circle cx="128" cy="128" r="88" fill="url(#coreGlow)"/>
+  <circle cx="128" cy="128" r="82" fill="none" stroke="#d4af37" stroke-opacity="0.32" stroke-width="2.5" stroke-dasharray="10 8"/>
+
+  <!-- Top-left & Bottom-right Circuit Traces -->
+  <path d="M44 72 L44 44 L72 44" fill="none" stroke="#f6e27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+  <path d="M212 184 L212 212 L184 212" fill="none" stroke="#f6e27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+
+  <!-- Futuristic Segmented Q Ring -->
+  <path d="M128 66 A58 58 0 1 1 70 124" fill="none" stroke="url(#goldGrad)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M72 104 A58 58 0 0 1 106 70" fill="none" stroke="#fff4b8" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Digital Q Tail & Nodes -->
+  <path d="M142 142 L192 192" stroke="url(#goldGrad)" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="192" cy="192" r="8" fill="#050505" stroke="#fff4b8" stroke-width="4"/>
+
+  <!-- Nova Starburst Core -->
+  <path d="M128 96 L135 117 L156 124 L135 131 L128 152 L121 131 L100 124 L121 117 Z" fill="#fff4b8"/>
+</svg>

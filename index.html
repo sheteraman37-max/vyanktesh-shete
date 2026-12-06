@@ -1,14 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart College Queue Management System</title>
+    <title data-i18n="pageTitle">Q Nova - Smart College Queue Management System</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b0a08">
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="theme-dark">
 
 
 <!-- PREMIUM LANDING PAGE -->
@@ -16,57 +18,73 @@
 <div id="landingPage">
 
     <nav class="navbar">
-        <h2 class="logo">🎓 Smart<span>Queue</span></h2>
+        <h2 class="logo">🎓 Q <span>Nova</span></h2>
 
         <div class="nav-links">
-            <a href="#landingPage">Home</a>
-            <a href="#features">Features</a>
-            <a href="#about">About</a>
+            <a href="#landingPage" data-i18n="navHome">Home</a>
+            <a href="#features" data-i18n="navFeatures">Features</a>
+            <a href="#about" data-i18n="navAbout">About</a>
         </div>
 
-        <button class="nav-btn" onclick="startSystem()">
-            Get Started
-        </button>
+        <div class="nav-actions">
+            <label for="langSelectLanding" class="sr-only" data-i18n="languageLabel">Language</label>
+            <select id="langSelectLanding" class="lang-select" aria-label="Select Language" onchange="setLanguage(this.value)">
+                <option value="en">🌐 English</option>
+                <option value="hi">🌐 हिन्दी (Hindi)</option>
+                <option value="mr">🌐 मराठी (Marathi)</option>
+                <option value="ta">🌐 தமிழ் (Tamil)</option>
+                <option value="es">🌐 Español (Spanish)</option>
+            </select>
+
+            <button class="nav-btn" onclick="startSystem()" data-i18n="getStarted">
+                Get Started
+            </button>
+        </div>
     </nav>
 
     <section class="hero">
 
         <div class="hero-content">
 
-            <span class="tag">🚀 SMART CAMPUS SOLUTION</span>
+            <span class="tag" data-i18n="heroTag">🚀 SMART CAMPUS SOLUTION</span>
 
             <h1>
-                Smart College
-                <span>Queue Management</span>
-                System
+                <span data-i18n="heroTitle1">Q Nova</span>
+                <span data-i18n="heroTitle2">Queue Management</span>
+                <span data-i18n="heroTitle3">System</span>
             </h1>
 
-            <h2>Skip The Queue, Save Your Time!</h2>
+            <h2 data-i18n="heroSubtitle">Skip The Queue, Save Your Time!</h2>
 
-            <p>
+            <p data-i18n="heroDesc">
                 No more long waiting lines at college offices.
                 Generate digital tokens, track live queues
                 and manage college services easily.
             </p>
 
-            <button class="main-btn" onclick="startSystem()">
-                Get Started <span>→</span>
-            </button>
+            <div class="hero-cta-row">
+                <button class="main-btn" onclick="startSystem()">
+                    <span data-i18n="getStarted">Get Started</span> <span>→</span>
+                </button>
+                <button class="ghost-gold-btn" onclick="startSystem(); openKioskMode();" data-i18n="kioskBtn">
+                    📺 Lobby Display
+                </button>
+            </div>
 
             <div class="hero-info">
                 <div>
                     <h3>24/7</h3>
-                    <p>Easy Access</p>
+                    <p data-i18n="infoEasyAccess">Easy Access</p>
                 </div>
 
                 <div>
                     <h3>QR</h3>
-                    <p>Smart Token</p>
+                    <p data-i18n="infoSmartToken">Smart Token</p>
                 </div>
 
                 <div>
-                    <h3>Live</h3>
-                    <p>Queue Tracking</p>
+                    <h3 data-i18n="infoLiveTitle">Live</h3>
+                    <p data-i18n="infoLiveTracking">Queue Tracking</p>
                 </div>
             </div>
 
@@ -78,39 +96,39 @@
 
                 <div class="preview-header">
                     <span>● ● ●</span>
-                    <h3>SmartQueue Dashboard</h3>
+                    <h3 data-i18n="previewHeader">Q Nova Dashboard</h3>
                 </div>
 
                 <div class="welcome-box">
-                    <p>Welcome to SmartQueue 👋</p>
-                    <h2>Your Time Matters!</h2>
-                    <span>Manage your college visit smartly.</span>
+                    <p data-i18n="previewWelcome">Welcome to Q Nova 👋</p>
+                    <h2 data-i18n="previewHeading">Your Time Matters!</h2>
+                    <span data-i18n="previewSub">Manage your college visit smartly.</span>
                 </div>
 
                 <div class="preview-stats">
 
                     <div class="stat-box">
                         <span>🎫</span>
-                        <h3>Token</h3>
-                        <p>Digital Entry</p>
+                        <h3 data-i18n="previewTokenTitle">Token</h3>
+                        <p data-i18n="previewTokenSub">Digital Entry</p>
                     </div>
 
                     <div class="stat-box">
                         <span>⏳</span>
-                        <h3>Live Queue</h3>
-                        <p>Real Time Status</p>
+                        <h3 data-i18n="previewLiveTitle">Live Queue</h3>
+                        <p data-i18n="previewLiveSub">Real Time Status</p>
                     </div>
 
                 </div>
 
                 <div class="preview-bottom">
-                    <span>🟢 System Ready</span>
-                    <span>Smart Campus</span>
+                    <span data-i18n="previewSystemReady">🟢 System Ready</span>
+                    <span data-i18n="previewSmartCampus">Smart Campus</span>
                 </div>
 
             </div>
 
-            <div class="floating-card">
+            <div class="floating-card" data-i18n="floatingCard">
                 ⚡ Fast & Easy
             </div>
 
@@ -121,35 +139,35 @@
     <section class="features-section" id="features">
 
         <div class="section-heading">
-            <span>OUR FEATURES</span>
-            <h2>Everything You Need</h2>
-            <p>Smart solutions for a better college experience.</p>
+            <span data-i18n="featuresEyebrow">OUR FEATURES</span>
+            <h2 data-i18n="featuresHeading">Everything You Need</h2>
+            <p data-i18n="featuresSub">Smart solutions for a better college experience.</p>
         </div>
 
         <div class="features">
 
             <div class="feature">
                 <div class="feature-icon">🎫</div>
-                <h3>Digital Token</h3>
-                <p>Generate your token online without standing in a queue.</p>
+                <h3 data-i18n="feat1Title">Digital Token</h3>
+                <p data-i18n="feat1Desc">Generate your token online without standing in a queue.</p>
             </div>
 
             <div class="feature">
                 <div class="feature-icon">📱</div>
-                <h3>QR Code</h3>
-                <p>Get a unique QR code with your digital token.</p>
+                <h3 data-i18n="feat2Title">QR Code</h3>
+                <p data-i18n="feat2Desc">Get a unique QR code with your digital token.</p>
             </div>
 
             <div class="feature">
                 <div class="feature-icon">⏳</div>
-                <h3>Live Queue</h3>
-                <p>Check the current queue status anytime.</p>
+                <h3 data-i18n="feat3Title">Live Queue</h3>
+                <p data-i18n="feat3Desc">Check the current queue status anytime.</p>
             </div>
 
             <div class="feature">
-                <div class="feature-icon">🔔</div>
-                <h3>Notifications</h3>
-                <p>Stay updated about your token and queue status.</p>
+                <div class="feature-icon">🔊</div>
+                <h3 data-i18n="feat4Title">Smart Voice Alerts</h3>
+                <p data-i18n="feat4Desc">Hear instant turn announcements and download your digital pass.</p>
             </div>
 
         </div>
@@ -157,20 +175,19 @@
     </section>
 
     <section class="about-section" id="about">
-        <h2>Making College Services Smarter</h2>
-        <p>
-            Smart College Queue Management System is designed
-            to reduce waiting time and make college services
+        <h2 data-i18n="aboutHeading">Making College Services Smarter</h2>
+        <p data-i18n="aboutDesc">
+            Q Nova is designed to reduce waiting time and make college services
             simple, fast and convenient.
         </p>
 
         <button class="main-btn" onclick="startSystem()">
-            Explore System →
+            <span data-i18n="exploreSystem">Explore System</span> <span>→</span>
         </button>
     </section>
 
-    <footer>
-        © 2026 SmartQueue | Smart College Queue Management System
+    <footer data-i18n="footerText">
+        © 2026 Q Nova | Smart College Queue Management System
     </footer>
 
 </div>
@@ -181,107 +198,224 @@
 
 <main style="display:none;">
 
-    <h1>Smart College Queue System</h1>
+    <div class="main-topbar">
+        <div class="brand-cluster">
+            <span class="brand-badge">👑 Q NOVA</span>
+            <h1 data-i18n="mainHeading">Q Nova Queue System</h1>
+        </div>
 
-    <!-- STUDENT TOKEN -->
+        <div class="main-controls">
+            <button class="secondary-btn" onclick="goHome()" data-i18n="backHome">← Home</button>
+            <button class="secondary-btn" id="voiceToggleBtn" onclick="toggleVoice()" data-i18n="voiceOn">🔊 Voice On</button>
+            <button class="secondary-btn" id="themeToggleBtn" onclick="toggleTheme()" data-i18n="themeToggleDark">🌙 Gold Dark</button>
+            <button class="ghost-gold-btn small-btn" onclick="openKioskMode()" data-i18n="kioskBtn">📺 Lobby Display</button>
 
-    <section class="card">
-        <h2>Digital Token</h2>
+            <label for="langSelectMain" class="sr-only" data-i18n="languageLabel">Language</label>
+            <select id="langSelectMain" class="lang-select" aria-label="Select Language" onchange="setLanguage(this.value)">
+                <option value="en">🌐 English</option>
+                <option value="hi">🌐 हिन्दी (Hindi)</option>
+                <option value="mr">🌐 मराठी (Marathi)</option>
+                <option value="ta">🌐 தமிழ் (Tamil)</option>
+                <option value="es">🌐 Español (Spanish)</option>
+            </select>
+        </div>
+    </div>
 
-        <label>Select Department:</label>
+    <div class="dashboard-grid">
 
-        <select id="department">
-            <option value="A">College Office</option>
-            <option value="B">Accounts Department</option>
-            <option value="C">Admission Department</option>
-            <option value="D">Examination Department</option>
-        </select>
+        <!-- STUDENT TOKEN -->
 
-        <button onclick="getToken()">Generate Token</button>
+        <section class="card token-card">
+            <div class="card-head">
+                <h2 data-i18n="digitalTokenTitle">Digital Token</h2>
+                <span class="status-pill" id="studentDeptStatus">● Open</span>
+            </div>
 
-        <h3 id="token">---</h3>
+            <label for="department" data-i18n="selectDepartment">Select Department:</label>
+            <select id="department">
+                <option value="A" data-i18n="deptA">College Office</option>
+                <option value="B" data-i18n="deptB">Accounts Department</option>
+                <option value="C" data-i18n="deptC">Admission Department</option>
+                <option value="D" data-i18n="deptD">Examination Department</option>
+            </select>
 
-        <p id="people">People Ahead: --</p>
-        <p id="wait">Estimated Wait: --</p>
-        <p id="status">Queue Status: No Token</p>
+            <label for="prioritySelect" data-i18n="priorityLabel">Queue Type:</label>
+            <select id="prioritySelect">
+                <option value="normal" data-i18n="priorityNormal">Regular Student</option>
+                <option value="urgent" data-i18n="priorityUrgent">⭐ Priority (PWD / Urgent)</option>
+            </select>
 
-        <div id="qrcode"></div>
+            <div class="docs-box">
+                <strong data-i18n="docsHeading">Required Documents:</strong>
+                <p id="requiredDocs">College ID Card, Application Letter, Passport Photo</p>
+            </div>
 
-        <button onclick="cancelToken()">Cancel Token</button>
-    </section>
+            <div class="btn-row">
+                <button onclick="getToken()" data-i18n="generateToken">Generate Token</button>
+                <button class="secondary-btn" id="downloadPassBtn" onclick="downloadTokenPass()" hidden data-i18n="downloadPass">⬇ Download Pass</button>
+                <button class="secondary-btn" onclick="cancelToken()" data-i18n="cancelToken">Cancel Token</button>
+            </div>
+
+            <div class="token-display-box">
+                <h3 id="token">---</h3>
+                <p id="people" data-i18n="peopleAheadDefault">People Ahead: --</p>
+                <p id="wait" data-i18n="estimatedWaitDefault">Estimated Wait: --</p>
+                <p id="status" data-i18n="queueStatusDefault">Queue Status: No Token</p>
+
+                <div class="progress-wrap" id="progressWrap" hidden>
+                    <div class="progress-meta">
+                        <span data-i18n="progressLabel">Turn Progress</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="qrcode"></div>
+
+            <!-- POST-SERVICE RATING -->
+            <div class="rating-box" id="ratingBox" hidden>
+                <p id="ratingPromptText"></p>
+                <div class="stars-row" id="starsRow">
+                    <button type="button" class="star-btn" onclick="submitRating(1)">★</button>
+                    <button type="button" class="star-btn" onclick="submitRating(2)">★</button>
+                    <button type="button" class="star-btn" onclick="submitRating(3)">★</button>
+                    <button type="button" class="star-btn" onclick="submitRating(4)">★</button>
+                    <button type="button" class="star-btn" onclick="submitRating(5)">★</button>
+                </div>
+                <p id="ratingThanksText" hidden></p>
+            </div>
+        </section>
 
 
-    <!-- LIVE QUEUE -->
+        <!-- LIVE QUEUE -->
 
-    <section class="card">
-        <h2>Live Queue Status</h2>
+        <section class="card live-card">
+            <div class="card-head">
+                <h2 data-i18n="liveQueueTitle">Live Queue Status</h2>
+                <span class="live-badge" data-i18n="liveBadge">● LIVE</span>
+            </div>
 
-        <label>Select Department:</label>
+            <label for="liveDepartment" data-i18n="selectDepartment">Select Department:</label>
+            <select id="liveDepartment">
+                <option value="A" data-i18n="deptA">College Office</option>
+                <option value="B" data-i18n="deptB">Accounts Department</option>
+                <option value="C" data-i18n="deptC">Admission Department</option>
+                <option value="D" data-i18n="deptD">Examination Department</option>
+            </select>
 
-        <select id="liveDepartment">
-            <option value="A">College Office</option>
-            <option value="B">Accounts Department</option>
-            <option value="C">Admission Department</option>
-            <option value="D">Examination Department</option>
-        </select>
+            <div class="serving-spotlight">
+                <h3 id="serving" data-i18n="nowServingDefault">Now Serving: --</h3>
+                <p id="waiting" data-i18n="waitingStudentsDefault">Waiting Students: 0</p>
+                <p id="liveMessage" data-i18n="noStudentsWaiting">No students waiting.</p>
+            </div>
 
-        <h3 id="serving">Now Serving: --</h3>
+            <!-- ADMIN LOGIN -->
+            <div class="admin-login-inline">
+                <h2 data-i18n="adminLoginTitle">Admin Login</h2>
 
-        <p id="waiting">Waiting Students: 0</p>
+                <input
+                    type="password"
+                    id="adminPin"
+                    placeholder="Enter Admin PIN (1234)"
+                    data-i18n-placeholder="enterAdminPin">
 
-        <p id="liveMessage">No students waiting.</p>
-    </section>
+                <button onclick="adminLogin()" data-i18n="adminLoginBtn">Admin Login</button>
+            </div>
+        </section>
 
-
-    <!-- ADMIN LOGIN -->
-
-    <section class="card">
-        <h2>Admin Login</h2>
-
-        <input
-            type="password"
-            id="adminPin"
-            placeholder="Enter Admin PIN">
-
-        <button onclick="adminLogin()">Admin Login</button>
-    </section>
+    </div>
 
 
     <!-- ADMIN PANEL -->
 
-    <section class="card" id="adminPanel" hidden>
+    <section class="card admin-panel-card" id="adminPanel" hidden>
 
-        <h2>Admin Dashboard</h2>
+        <div class="card-head">
+            <h2 data-i18n="adminDashboardTitle">Admin Dashboard</h2>
+            <button class="secondary-btn" onclick="adminLogout()" data-i18n="adminLogout">Admin Logout</button>
+        </div>
 
-        <label>Select Department:</label>
+        <div class="admin-stats-grid">
+            <div class="admin-stat">
+                <span data-i18n="statServedToday">Served Today</span>
+                <strong id="statServedVal">0</strong>
+            </div>
+            <div class="admin-stat">
+                <span data-i18n="statWaitingNow">Waiting Now</span>
+                <strong id="statWaitingVal">0</strong>
+            </div>
+            <div class="admin-stat">
+                <span data-i18n="statAvgWait">Est. Wait</span>
+                <strong id="statWaitVal">0 min</strong>
+            </div>
+        </div>
 
-        <select id="adminDepartment">
-            <option value="A">College Office</option>
-            <option value="B">Accounts Department</option>
-            <option value="C">Admission Department</option>
-            <option value="D">Examination Department</option>
-        </select>
+        <div class="admin-controls-grid">
+            <div>
+                <label for="adminDepartment" data-i18n="selectDepartment">Select Department:</label>
+                <select id="adminDepartment">
+                    <option value="A" data-i18n="deptA">College Office</option>
+                    <option value="B" data-i18n="deptB">Accounts Department</option>
+                    <option value="C" data-i18n="deptC">Admission Department</option>
+                    <option value="D" data-i18n="deptD">Examination Department</option>
+                </select>
+            </div>
 
-        <h3 id="adminServing">Now Serving: --</h3>
+            <div>
+                <label for="adminStatusSelect" data-i18n="deptStatusControl">Department Status:</label>
+                <select id="adminStatusSelect" onchange="changeDepartmentStatus(this.value)">
+                    <option value="open" data-i18n="statusOptOpen">Open (Accepting Tokens)</option>
+                    <option value="break" data-i18n="statusOptBreak">On Break (Paused)</option>
+                    <option value="closed" data-i18n="statusOptClosed">Closed</option>
+                </select>
+            </div>
+        </div>
 
-        <p id="adminWaiting">Waiting: 0</p>
+        <h3 id="adminServing" data-i18n="nowServingDefault">Now Serving: --</h3>
 
-        <h3>Waiting Token List</h3>
+        <p id="adminWaiting" data-i18n="adminWaitingDefault">Waiting: 0</p>
+
+        <h3 class="list-heading" data-i18n="waitingTokenList">Waiting Token List</h3>
 
         <ul id="queueList"></ul>
 
-        <button onclick="callNext()">Call Next Token</button>
-
-        <button onclick="adminLogout()">Admin Logout</button>
+        <div class="btn-row">
+            <button onclick="callNext()" data-i18n="callNextToken">▶ Call Next</button>
+            <button class="secondary-btn" onclick="recallCurrent()" data-i18n="recallTokenBtn">📢 Recall</button>
+            <button class="secondary-btn" onclick="skipCurrent()" data-i18n="skipTokenBtn">⏭ Skip</button>
+            <button class="danger-btn" onclick="resetDepartmentQueue()" data-i18n="resetQueueBtn">🗑 Reset Queue</button>
+        </div>
 
     </section>
 
 </main>
 
 
+<!-- FULL-SCREEN LOBBY KIOSK BOARD -->
+
+<div id="kioskOverlay" class="kiosk-overlay" hidden>
+    <div class="kiosk-header">
+        <div>
+            <h2 data-i18n="kioskTitle">Q Nova — Live Lobby Queue Board</h2>
+            <p data-i18n="kioskSubtitle">Real-Time Department Serving Status</p>
+        </div>
+        <button class="nav-btn" onclick="closeKioskMode()" data-i18n="kioskClose">✕ Close Display</button>
+    </div>
+
+    <div class="kiosk-grid" id="kioskGrid"></div>
+</div>
+
+
 <!-- QR CODE LIBRARY -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- MULTI-LANGUAGE SUPPORT -->
+
+<script src="i18n.js"></script>
 
 <!-- JAVASCRIPT -->
 
